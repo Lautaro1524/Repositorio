@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "ejemplo",
+    "name": "lautaro arias",
+    "role": "Frontend",
+    "tagline": "Me gusta el diseño y las interfaces limpias.",
+    "bio": "Esta es una bio de ejemplo. Reemplazá este texto por tu presentación, tu stack y tu enfoque.",
+    "links": {
+      "github": "https://github.com/",
+      "linkedin": "https://www.linkedin.com/",
+      "website": ""
+    }
+  },
+  {
+    "slug": "mauricio-ramos",
+    "name": "Mauricio Ramos",
+    "role": "Full Stack",
+    "tagline": "Me enfoco en producto, performance y buenas prácticas.",
+    "bio": "Bio de ejemplo para Mauricio. Contá tu experiencia, herramientas principales y qué tipo de proyectos te gusta construir.",
+    "links": {
+      "github": "https://github.com/",
+      "linkedin": "https://www.linkedin.com/",
+      "website": ""
+    }
+  }
+]

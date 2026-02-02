@@ -1,0 +1,56 @@
+[
+  {
+    "owner": "ejemplo",
+    "title": "Tienda Virtual",
+    "description": "Explora todo lo que nuestra tienda virtual tiene para ofrecer.",
+    "tags": ["HTML", "CSS", "Bootstrap", "JavaScript"],
+    "date": "2026-01-15",
+    "url": "https://lautaro1524.github.io/Tienda-Virtual/",
+    "repo": ""
+  },
+  {
+    "owner": "ejemplo",
+    "title": "Mi portafolio",
+    "description": "Portfolio personal construido con HTML, CSS y JavaScript.",
+    "tags": ["JavaScript"],
+    "date": "2026-01-28",
+    "url": "https://lautaro1524.github.io/TP-Integrador-EDI/",
+    "repo": ""
+  },
+  {
+    "owner": "ejemplo",
+    "title": "Mundo Hardware",
+    "description": "Sitio web dedicado a la venta y reseñas de hardware de computadoras.",
+    "tags": ["JavaScript"],
+    "date": "2026-01-28",
+    "url": "https://lautaro1524.github.io/Mundo-Hardware/",
+    "repo": ""
+  },
+  {
+    "owner": "mauricio-ramos",
+    "title": "Dashboard de Ventas",
+    "description": "Dashboard responsive con filtros y métricas (demo).",
+    "tags": ["HTML", "Bootstrap", "JavaScript"],
+    "date": "2026-01-20",
+    "url": "",
+    "repo": ""
+  },
+  {
+    "owner": "mauricio-ramos",
+    "title": "API de Productos",
+    "description": "API REST con validaciones y estructura escalable (demo).",
+    "tags": ["Node.js", "API"],
+    "date": "2026-01-26",
+    "url": "",
+    "repo": ""
+  },
+  {
+    "owner": "mauricio-ramos",
+    "title": "Optimización Web",
+    "description": "Mejoras de performance, carga y accesibilidad (demo).",
+    "tags": ["Performance", "SEO", "A11y"],
+    "date": "2026-01-31",
+    "url": "",
+    "repo": ""
+  }
+]

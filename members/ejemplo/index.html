@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lautaro Arias</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/css/styles.css" />
+  <style>
+    :root {
+      --la-ink: #0b1220;
+      --la-muted: rgba(11, 18, 32, .70);
+      --la-surface: rgba(255,255,255,.82);
+      --la-border: rgba(11, 18, 32, .10);
+      --la-accent: #2563eb;
+      --la-accent2: #a855f7;
+      --la-accent3: #f97316;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 480px at 10% 10%, rgba(37, 99, 235, .16), transparent 60%),
+        radial-gradient(800px 460px at 85% 15%, rgba(168, 85, 247, .14), transparent 55%),
+        radial-gradient(900px 520px at 40% 95%, rgba(249, 115, 22, .10), transparent 60%),
+        #f8fafc;
+      color: var(--la-ink);
+    }
+
+    .topbar {
+      background: rgba(248, 250, 252, .72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--la-border);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 992px) {
+      .layout {
+        grid-template-columns: 380px 1fr;
+        gap: 22px;
+      }
+    }
+
+    .panel {
+      background: var(--la-surface);
+      border: 1px solid var(--la-border);
+      border-radius: 18px;
+      box-shadow: 0 18px 60px rgba(2, 6, 23, .10);
+    }
+
+    .hero {
+      padding: 30px 0 20px;
+    }
+
+    .la-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: radial-gradient(140px 90px at 30% 20%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%),
+                  linear-gradient(135deg, var(--la-accent), var(--la-accent2));
+      box-shadow: 0 18px 60px rgba(37, 99, 235, .22);
+    }
+
+    .kicker {
+      color: var(--la-muted);
+    }
+
+    .pill {
+      border: 1px solid var(--la-border);
+      background: rgba(255,255,255,.65);
+      border-radius: 999px;
+      padding: .25rem .6rem;
+      font-size: .85rem;
+      color: var(--la-ink);
+      white-space: nowrap;
+    }
+
+    .section-title {
+      letter-spacing: -0.02em;
+    }
+
+    .soft {
+      color: var(--la-muted);
+    }
+
+    .btn-soft {
+      border-radius: 12px;
+      border: 1px solid var(--la-border);
+      background: rgba(255,255,255,.75);
+    }
+
+    .btn-soft:hover {
+      background: rgba(255,255,255,.92);
+    }
+
+    .btn-accent {
+      border-radius: 12px;
+      border: 1px solid rgba(37, 99, 235, .30);
+      background: rgba(37, 99, 235, .12);
+      color: var(--la-ink);
+    }
+
+    .btn-accent:hover {
+      background: rgba(37, 99, 235, .18);
+    }
+
+    .timeline {
+      border-left: 2px solid rgba(37, 99, 235, .20);
+      padding-left: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 10px 0 10px 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -19px;
+      top: 18px;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--la-accent), var(--la-accent2));
+      box-shadow: 0 10px 30px rgba(37, 99, 235, .25);
+    }
+
+    /* Estilo para proyectos renderizados por member-page.js */
+    #projectsGrid .card {
+      border-radius: 16px;
+      border: 1px solid var(--la-border);
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 18px 60px rgba(2, 6, 23, .08);
+    }
+
+    #projectsGrid .card:hover {
+      box-shadow: 0 18px 60px rgba(2, 6, 23, .14);
+    }
+
+    #projectsGrid .badge.text-bg-secondary {
+      background: rgba(2,6,23,.06) !important;
+      color: var(--la-ink) !important;
+      border: 1px solid var(--la-border);
+    }
+  </style>
+</head>
+<body data-member="ejemplo">
+  <nav class="navbar topbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="../../">← Equipo</a>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-sm btn-soft" href="#perfil">Perfil</a>
+        <a class="btn btn-sm btn-soft" href="#experiencia">Experiencia</a>
+        <a class="btn btn-sm btn-soft" href="#proyectos">Proyectos</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="container">
+      <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+      <div class="layout" id="perfil">
+        <aside class="panel p-4 p-lg-4">
+          <div class="d-flex align-items-center gap-3">
+            <div id="avatar" class="la-avatar" aria-hidden="true"></div>
+            <div>
+              <h1 id="name" class="h3 mb-1 section-title"></h1>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span id="role" class="pill"></span>
+                <span class="pill">Frontend</span>
+                <span class="pill">UI/UX</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="bio" class="mt-3 mb-3 soft"></p>
+
+          <div id="links" class="d-flex gap-2 flex-wrap"></div>
+
+          <div class="mt-3 d-flex gap-2 flex-wrap">
+            <a class="btn btn-accent" href="#proyectos">Ver proyectos</a>
+            <a class="btn btn-soft" href="../../">Inicio</a>
+          </div>
+
+          <hr class="my-4" />
+
+          <div class="small soft">
+            <div class="fw-semibold text-dark">Detalle técnico (demo)</div>
+            <div>Me gustan las interfaces rápidas, accesibles y con buena estética.</div>
+          </div>
+        </aside>
+
+        <section class="panel p-4 p-lg-4" id="experiencia">
+          <div class="d-flex align-items-end justify-content-between gap-2 flex-wrap mb-3">
+            <div>
+              <h2 class="h4 mb-1 section-title">Experiencia</h2>
+              <div class="kicker">Timeline simple para mostrar recorrido</div>
+            </div>
+            <div class="pill">2024–2026</div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div class="fw-semibold">Frontend • Sitios responsive</div>
+                <div class="kicker small">Bootstrap / CSS</div>
+              </div>
+              <div class="soft">Diseño de componentes, landing pages y optimización visual.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div class="fw-semibold">JavaScript • Interacciones</div>
+                <div class="kicker small">DOM / APIs</div>
+              </div>
+              <div class="soft">Componentes dinámicos, validaciones y mejoras UX.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div class="fw-semibold">Portfolio • Proyectos</div>
+                <div class="kicker small">GitHub Pages</div>
+              </div>
+              <div class="soft">Publicación y demostración de trabajos reales.</div>
+            </div>
+          </div>
+
+          <hr class="my-4" />
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="p-3 border rounded-4" style="border-color: var(--la-border) !important; background: rgba(255,255,255,.70);">
+                <div class="fw-semibold">Fortalezas</div>
+                <div class="soft small">Detalles visuales, consistencia, componentes.</div>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="p-3 border rounded-4" style="border-color: var(--la-border) !important; background: rgba(255,255,255,.70);">
+                <div class="fw-semibold">Mejoras constantes</div>
+                <div class="soft small">Accesibilidad, performance, SEO.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="mt-4" id="proyectos">
+        <div class="panel p-4 p-lg-4">
+          <div class="d-flex align-items-end justify-content-between gap-3 mb-3 flex-wrap">
+            <div>
+              <h2 class="h4 mb-1 section-title">Proyectos</h2>
+              <p class="soft mb-0">Lo que fui construyendo hasta ahora.</p>
+            </div>
+          </div>
+
+          <div id="projectsGrid" class="row g-3"></div>
+          <div id="projectsEmpty" class="alert alert-light border mt-3 d-none">Todavía no hay proyectos cargados.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="py-4 border-top">
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <a class="text-decoration-none" href="../../">Volver al inicio</a>
+      <div class="text-secondary small">Perfil del integrante</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../../assets/js/member-page.js"></script>
+</body>
+</html>

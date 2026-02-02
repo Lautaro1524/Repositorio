@@ -1,0 +1,505 @@
+:root {
+  --brand: #3b82f6;
+  --brand2: #a855f7;
+  --brand3: #22c55e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/*
+  Tema home (oscuro pero colorido)
+  Está scopeado a .theme-home para no afectar los perfiles de integrantes.
+*/
+.theme-home {
+  --home-bg0: #070a12;
+  --home-bg1: #0b1220;
+  --home-surface: rgba(255, 255, 255, 0.06);
+  --home-surface-2: rgba(255, 255, 255, 0.08);
+  --home-border: rgba(255, 255, 255, 0.12);
+  --home-text: rgba(229, 231, 235, 0.96);
+  --home-muted: rgba(229, 231, 235, 0.70);
+  --home-muted-2: rgba(229, 231, 235, 0.55);
+  --home-shadow: rgba(0, 0, 0, 0.45);
+  color: var(--home-text);
+  background:
+    radial-gradient(900px 520px at 10% 0%, rgba(59, 130, 246, 0.12), transparent 60%),
+    radial-gradient(850px 540px at 95% 10%, rgba(168, 85, 247, 0.10), transparent 55%),
+    radial-gradient(900px 520px at 50% 95%, rgba(34, 197, 94, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--home-bg0), var(--home-bg1));
+}
+
+.theme-home .text-secondary {
+  color: var(--home-muted) !important;
+}
+
+.theme-home .text-dark {
+  color: var(--home-text) !important;
+}
+
+.theme-home .border,
+.theme-home .border-top,
+.theme-home .border-bottom {
+  border-color: var(--home-border) !important;
+}
+
+.theme-home .bg-body-tertiary {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Cards (Integrantes/Proyectos/FAQ) */
+.theme-home .card,
+.theme-home .accordion-item {
+  background: var(--home-surface) !important;
+  border: 1px solid var(--home-border) !important;
+  color: var(--home-text);
+  box-shadow: 0 18px 60px var(--home-shadow);
+}
+
+.theme-home .card-hover:hover {
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.60);
+}
+
+.theme-home .card .card-body {
+  color: var(--home-text);
+}
+
+.theme-home .card .text-secondary.small,
+.theme-home .card .text-secondary {
+  color: var(--home-muted) !important;
+}
+
+/* Badges en cards (rol / owner) */
+.theme-home .badge.text-bg-light {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--home-text) !important;
+}
+
+/* Tags */
+.theme-home .badge.text-bg-secondary {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--home-text) !important;
+}
+
+/* Formularios */
+.theme-home .form-select,
+.theme-home .form-control {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: var(--home-text) !important;
+}
+
+.theme-home .form-select:focus,
+.theme-home .form-control:focus {
+  box-shadow: 0 0 0 .25rem rgba(59, 130, 246, .22) !important;
+}
+
+/* Dropdown icon visible en tema oscuro */
+.theme-home .form-select {
+  background-image: var(--bs-form-select-bg-img);
+}
+
+.theme-home .nav-glass {
+  background: rgba(7, 10, 18, 0.62) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--home-border);
+}
+
+.theme-home .navbar-brand,
+.theme-home .nav-link {
+  color: var(--home-text) !important;
+}
+
+.theme-home .nav-link {
+  opacity: 0.82;
+}
+
+.theme-home .nav-link:hover {
+  opacity: 1;
+}
+
+/* Tipografías/colores utilitarios de Bootstrap dentro del tema oscuro */
+.theme-home .text-dark {
+  color: var(--home-text) !important;
+}
+
+.theme-home .text-secondary {
+  color: var(--home-muted) !important;
+}
+
+.theme-home .badge.text-bg-light,
+.theme-home .badge.text-bg-secondary {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: var(--home-text) !important;
+}
+
+.theme-home .form-select,
+.theme-home .form-control {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: var(--home-text) !important;
+}
+
+.theme-home .form-select:focus,
+.theme-home .form-control:focus {
+  box-shadow: 0 0 0 .2rem rgba(59,130,246,.20) !important;
+}
+
+.theme-home .alert {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--home-text);
+}
+
+.hero {
+  background: radial-gradient(1200px 500px at 20% 10%, rgba(59, 130, 246, 0.18), transparent 60%),
+              radial-gradient(1000px 450px at 90% 20%, rgba(16, 185, 129, 0.14), transparent 55%);
+}
+
+.theme-home .hero-advanced {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.theme-home .hero-bg .grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(420px 280px at 30% 20%, rgba(0,0,0,.85), transparent 65%);
+  opacity: 0.55;
+}
+
+.theme-home .hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: -120px;
+  background:
+    radial-gradient(600px 240px at 20% 10%, rgba(59,130,246,.10), transparent 60%),
+    radial-gradient(560px 220px at 80% 16%, rgba(168,85,247,.08), transparent 60%),
+    radial-gradient(620px 260px at 55% 90%, rgba(34,197,94,.06), transparent 60%);
+  opacity: 0.9;
+  transform: translate3d(0,0,0);
+}
+
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--brand);
+  color: white;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.theme-home .badge-soft {
+  border: 1px solid var(--home-border);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  box-shadow: 0 18px 60px var(--home-shadow);
+  color: var(--home-text);
+}
+
+.theme-home .badge-soft .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.25);
+}
+
+.theme-home .hero-card {
+  border-radius: 18px;
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  box-shadow: 0 18px 60px var(--home-shadow);
+  color: var(--home-text);
+}
+
+.theme-home .hero-card hr {
+  border-color: rgba(255,255,255,.12);
+}
+
+/* ===== Cards dinámicas (Integrantes / Proyectos) ===== */
+.theme-home #membersGrid .card,
+.theme-home #projectsGrid .card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.theme-home #membersGrid .card-hover:hover,
+.theme-home #projectsGrid .card-hover:hover {
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* Iluminación distinta por sección */
+.theme-home #membersGrid .card::before,
+.theme-home #projectsGrid .card::before {
+  content: '';
+  position: absolute;
+  inset: -80px;
+  border-radius: 28px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  mix-blend-mode: screen;
+  transform: translate3d(0,0,0);
+  filter: blur(18px);
+}
+
+.theme-home #membersGrid .card::before {
+  background:
+    radial-gradient(closest-side at 28% 22%, rgba(59,130,246,.24), transparent 70%),
+    radial-gradient(closest-side at 78% 36%, rgba(168,85,247,.20), transparent 70%);
+  background-size: 180% 180%;
+  background-position: 0% 0%, 100% 0%;
+}
+
+.theme-home #projectsGrid .card::before {
+  background:
+    radial-gradient(closest-side at 30% 22%, rgba(34,197,94,.20), transparent 70%),
+    radial-gradient(closest-side at 80% 34%, rgba(6,182,212,.18), transparent 70%);
+  background-size: 180% 180%;
+  background-position: 0% 0%, 100% 0%;
+}
+
+.theme-home #membersGrid .card:hover::before,
+.theme-home #projectsGrid .card:hover::before {
+  opacity: 1;
+}
+
+.theme-home #membersGrid .card {
+  position: relative;
+}
+
+.theme-home #projectsGrid .card {
+  position: relative;
+}
+
+/* Mantiene el contenido por encima del glow */
+.theme-home #membersGrid .card > *,
+.theme-home #projectsGrid .card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-home #membersGrid .card::before,
+.theme-home #projectsGrid .card::before {
+  z-index: 0;
+}
+
+@keyframes glowPanMembers {
+  0% { background-position: 0% 0%, 100% 0%; }
+  100% { background-position: 100% 100%, 0% 100%; }
+}
+
+@keyframes glowPanProjects {
+  0% { background-position: 0% 0%, 100% 0%; }
+  100% { background-position: 100% 100%, 0% 100%; }
+}
+
+/* Movimiento del glow (solo al hover para no cansar) */
+.theme-home #membersGrid .card:hover::before {
+  animation: glowPanMembers 3.2s ease-in-out infinite alternate;
+}
+
+.theme-home #projectsGrid .card:hover::before {
+  animation: glowPanProjects 3.6s ease-in-out infinite alternate;
+}
+
+/* Botones dentro de proyectos en el tema oscuro */
+.theme-home #projectsGrid .btn.btn-primary {
+  background: rgba(34,197,94,.18);
+  border-color: rgba(34,197,94,.32);
+}
+
+.theme-home #projectsGrid .btn.btn-primary:hover {
+  background: rgba(34,197,94,.24);
+  border-color: rgba(34,197,94,.40);
+}
+
+.theme-home #projectsGrid .btn.btn-outline-secondary {
+  border-color: rgba(255,255,255,.18);
+  color: var(--home-text);
+}
+
+.theme-home #projectsGrid .btn.btn-outline-secondary:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.btn-glow {
+  box-shadow: 0 18px 60px rgba(59, 130, 246, 0.22);
+}
+
+.theme-home .btn-outline-secondary {
+  border-color: rgba(255,255,255,.18) !important;
+  color: var(--home-text) !important;
+}
+
+.theme-home .btn-outline-secondary:hover {
+  background: rgba(255,255,255,.08) !important;
+}
+
+.theme-home .mini-stat {
+  border-radius: 16px;
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  padding: 14px 14px;
+  box-shadow: 0 18px 60px var(--home-shadow);
+}
+
+.theme-home .mini-stat-title {
+  font-size: 0.8rem;
+  color: var(--home-muted-2);
+}
+
+.mini-stat-value {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.theme-home .mini-stat-sub {
+  font-size: 0.85rem;
+  color: var(--home-muted);
+}
+
+.theme-home .feature-card {
+  border-radius: 18px;
+  border: 1px solid var(--home-border);
+  background: var(--home-surface);
+  box-shadow: 0 18px 60px var(--home-shadow);
+  padding: 18px;
+}
+
+.theme-home .feature-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  margin-bottom: 10px;
+}
+
+.theme-home .step-card {
+  border-radius: 18px;
+  border: 1px solid var(--home-border);
+  background: var(--home-surface);
+  box-shadow: 0 18px 60px var(--home-shadow);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card::after {
+  content: '';
+  position: absolute;
+  inset: -80px;
+  background: radial-gradient(200px 160px at 20% 20%, rgba(59,130,246,.12), transparent 60%),
+              radial-gradient(220px 180px at 80% 35%, rgba(168,85,247,.10), transparent 60%);
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.step-n {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.tech-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.theme-home .tech {
+  border-radius: 999px;
+  border: 1px solid var(--home-border);
+  background: var(--home-surface);
+  padding: 0.45rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 18px 60px var(--home-shadow);
+  color: var(--home-text);
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: #111827;
+  color: white;
+  font-weight: 700;
+}
+
+.card-hover {
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Scroll reveal (movimiento suave) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms ease, transform 520ms ease;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-hover,
+  .scroll-reveal {
+    transition: none;
+  }
+
+  .theme-home #membersGrid .card:hover::before,
+  .theme-home #projectsGrid .card:hover::before {
+    animation: none;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
