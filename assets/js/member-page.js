@@ -1,5 +1,20 @@
 import { fetchJson, initials, byNewestFirst } from '../../assets/js/data.js';
 
+function resolveMemberAssetPath(path) {
+  if (!path) return '';
+
+  // URLs absolutas o data URIs
+  if (/^(https?:)?\/\//.test(path) || path.startsWith('data:')) return path;
+
+  // Si el usuario ya pasó una ruta relativa para la página de perfil, no tocarla
+  if (path.startsWith('../') || path.startsWith('./')) return path;
+
+  // Desde /members/<slug>/ hay que subir 2 niveles al root del sitio
+  if (path.startsWith('assets/') || path.startsWith('img/')) return `../../${path}`;
+
+  return path;
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -26,7 +41,19 @@ function renderMember(member) {
   const bio = document.getElementById('bio');
   const links = document.getElementById('links');
 
-  avatar.textContent = initials(member.name);
+  const photo = member.photo || '';
+  avatar.replaceChildren();
+  if (photo) {
+    const img = document.createElement('img');
+    img.className = 'avatar-img';
+    img.src = resolveMemberAssetPath(photo);
+    img.alt = `Foto de ${member.name}`;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent = initials(member.name);
+  }
   name.textContent = member.name;
   role.textContent = member.role || '';
   bio.textContent = member.bio || '';

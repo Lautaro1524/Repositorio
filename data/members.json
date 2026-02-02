@@ -2,6 +2,7 @@
   {
     "slug": "ejemplo",
     "name": "lautaro arias",
+    "photo": "assets/img/lautaro-arias.jpg",
     "role": "Frontend",
     "tagline": "Me gusta el diseño y las interfaces limpias.",
     "bio": "Esta es una bio de ejemplo. Reemplazá este texto por tu presentación, tu stack y tu enfoque.",
@@ -14,6 +15,7 @@
   {
     "slug": "mauricio-ramos",
     "name": "Mauricio Ramos",
+    "photo": "assets/img/placeholder-avatar.svg",
     "role": "Full Stack",
     "tagline": "Me enfoco en producto, performance y buenas prácticas.",
     "bio": "Bio de ejemplo para Mauricio. Contá tu experiencia, herramientas principales y qué tipo de proyectos te gusta construir.",

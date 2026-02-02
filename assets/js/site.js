@@ -68,13 +68,14 @@ function memberCard(member) {
   const name = member.name;
   const role = member.role || '';
   const tagline = member.tagline || '';
+  const photo = member.photo || '';
 
   return el(`
     <div class="col-12 col-md-6 col-lg-4 scroll-reveal">
       <a class="text-decoration-none" href="members/${encodeURIComponent(slug)}/">
         <div class="card card-hover h-100">
           <div class="card-body d-flex gap-3">
-            <div class="avatar" aria-hidden="true">${initials(name)}</div>
+            <div class="avatar" aria-hidden="true">${photo ? `<img class="avatar-img" src="${escapeAttr(photo)}" alt="Foto de ${escapeAttr(name)}" loading="lazy" decoding="async" />` : initials(name)}</div>
             <div class="flex-grow-1">
               <div class="d-flex align-items-center justify-content-between gap-2">
                 <h3 class="h6 mb-0 text-dark">${escapeHtml(name)}</h3>
